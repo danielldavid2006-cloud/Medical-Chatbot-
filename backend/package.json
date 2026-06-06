@@ -1,0 +1,73 @@
+{
+  "name": "diagnostic-chatbot-backend",
+  "version": "1.0.0",
+  "description": "AI-powered diagnostic test recommendation backend",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint src --ext .ts",
+    "lint:fix": "eslint src --ext .ts --fix",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "db:migrate": "typeorm migration:run",
+    "db:generate": "typeorm migration:generate -n",
+    "db:revert": "typeorm migration:revert",
+    "health-check": "node -e \"require('http').get('http://localhost:3000/health', (r) => console.log(r.statusCode === 200 ? '✓ Healthy' : '✗ Unhealthy'))\"",
+    "docker:build": "docker build -t diagnostic-chatbot-api .",
+    "docker:run": "docker run -p 3000:3000 --env-file .env diagnostic-chatbot-api"
+  },
+  "keywords": [
+    "diagnostic",
+    "chatbot",
+    "ai",
+    "medical",
+    "testing"
+  ],
+  "author": "Concern Infotech",
+  "license": "MIT",
+  "dependencies": {
+    "@openrouter/sdk": "^0.9.11",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.10.0",
+    "axios": "^1.6.0",
+    "bcrypt": "^5.1.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "helmet": "^7.1.0",
+    "joi": "^17.11.0",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.6.5",
+    "openai": "^4.104.0",
+    "rate-limit-redis": "^4.1.0",
+    "redis": "^4.6.11",
+    "typeorm": "^0.3.17",
+    "uuid": "^9.0.1",
+    "winston": "^3.11.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/cors": "^2.8.19",
+    "@types/jest": "^29.5.10",
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/uuid": "^10.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.54.0",
+    "jest": "^29.7.0",
+    "prettier": "^3.1.0",
+    "ts-jest": "^29.1.1",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.3.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
